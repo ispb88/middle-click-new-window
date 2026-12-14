@@ -1,14 +1,29 @@
 {
   "manifest_version": 3,
   "name": "Middle Click New Window",
-  "version": "1.0",
-  "description": "Middle-clicking a link opens it in a new window (like Shift+click) instead of a tab.",
-  "background": { "service_worker": "background.js" },
-  "content_scripts": [{
-    "matches": ["<all_urls>"],
-    "js": ["content.js"],
-    "all_frames": true,
-    "match_about_blank": true,
-    "run_at": "document_start"
-  }]
+  "version": "1.1",
+  "description": "Middle-click opens links in a new window instead of a tab; in Missive and Todoist, so does a plain click on an outside link.",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "all_frames": true,
+      "match_about_blank": true,
+      "run_at": "document_start"
+    }
+  ],
+  "permissions": [
+    "webNavigation"
+  ],
+  "host_permissions": [
+    "https://mail.missiveapp.com/*",
+    "https://app.todoist.com/*"
+  ]
 }
