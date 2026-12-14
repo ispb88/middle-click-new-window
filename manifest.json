@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Middle Click New Window",
-  "version": "1.2",
-  "description": "Middle-click opens links in a new window instead of a tab; in app windows, so does a plain click on a link to another site.",
+  "version": "1.3",
+  "description": "In app windows, links to other sites (plain click) and middle-clicked links open in a new window instead of a tab.",
   "background": {
     "service_worker": "background.js"
   },

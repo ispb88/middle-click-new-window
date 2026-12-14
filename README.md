@@ -1,14 +1,14 @@
 # Middle Click New Window
 
-Chrome extension: middle-clicking a link opens it in a **new window** (like Shift+click) instead of a new tab.
+Chrome extension for app windows (`chrome --app=…`, or any window that isn't a normal browser window): links open in a
+**new window** instead of a tab in some other Chrome window. On a tiling window manager this keeps the link on your
+current workspace instead of jumping to wherever your last Chrome window is.
 
-- In **app windows** (`chrome --app=…`, or any window that isn't a normal browser window), a plain left click on a link
-  to another site also opens a new window. On a tiling window manager this keeps the link on your current workspace
-  instead of jumping to wherever your last Chrome window is. If the app opens a link with its own code, the new tab is
-  moved into a window of its own afterwards.
-- Only a plain middle-click is changed. With Ctrl, Shift, Alt or Meta held, it behaves as normal.
-- Ctrl+click and `target=_blank` links still open tabs.
-- Doesn't work on `chrome://` pages, the Chrome Web Store, the bookmarks bar or the tab strip, because extensions can't run there.
+- A plain left click on a link to another site opens a new window. Links within the app work as normal.
+- A plain middle-click on any link opens a new window (like Shift+click).
+- If the app opens a link with its own code, the new tab is moved into a window of its own afterwards.
+- With Ctrl, Shift, Alt or Meta held, clicks behave as normal.
+- Normal browser windows are not changed.
 - Incognito tabs open incognito windows (if the extension is allowed in incognito).
 
 ## Install
@@ -29,9 +29,9 @@ Restart Chrome and enable the extension when it asks. To remove it, delete both 
 
 ## How it works
 
-A content script listens for `auxclick` (button 1) in the capture phase. On a link, it cancels the default action and sends the URL to the
-service worker, which opens it with `chrome.windows.create`. On load it asks the service worker whether its window is an app window; if so it also handles plain clicks on links to
-other sites. `webNavigation` is only used for the backup that moves app-opened tabs into their own window.
+On load, a content script asks the service worker whether its window is an app window. If so, it listens for `click` and
+`auxclick` in the capture phase, cancels the default action on matching links and sends the URL to the service worker,
+which opens it with `chrome.windows.create`. `webNavigation` is only used for the backup that moves app-opened tabs into their own window.
 
 ## License
 

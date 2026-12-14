@@ -1,7 +1,8 @@
-// Plain middle-click on a link → new window (like Shift+click).
-// In app windows (chrome --app=…, and any other non-normal window), a plain left click on a link
-// to another site also → new window, so Chrome never puts it in a tab of some other (possibly
-// far-away) window.
+// Only in app windows (chrome --app=…, and any other non-normal window):
+// - a plain left click on a link to another site → new window
+// - a plain middle-click on any link → new window
+// so Chrome never puts it in a tab of some other (possibly far-away) window.
+// Normal browser windows keep Chrome's usual behaviour.
 let inAppWindow = false;
 chrome.runtime.sendMessage({ q: "isAppWindow" }).then((r) => { inAppWindow = r === true; }).catch(() => {});
 
@@ -25,7 +26,7 @@ function open(e, a) {
 const plain = (e) => !(e.ctrlKey || e.shiftKey || e.altKey || e.metaKey);
 
 addEventListener("auxclick", (e) => {
-  if (e.button !== 1 || !plain(e)) return;
+  if (!inAppWindow || e.button !== 1 || !plain(e)) return;
   const a = linkFrom(e);
   if (a) open(e, a);
 }, true);
