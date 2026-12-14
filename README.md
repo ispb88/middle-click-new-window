@@ -1,4 +1,4 @@
-# middle-click-window
+# Middle Click New Window
 
 Chrome extension: middle-clicking a link opens it in a **new window** (like Shift+click) instead of a new tab.
 

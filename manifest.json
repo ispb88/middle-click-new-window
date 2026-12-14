@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Middle-click → new window",
+  "name": "Middle Click New Window",
   "version": "1.0",
   "description": "Middle-clicking a link opens it in a new window (like Shift+click) instead of a tab.",
   "background": { "service_worker": "background.js" },
