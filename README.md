@@ -16,6 +16,21 @@ Chrome extension: middle-clicking a link opens it in a **new window** (like Shif
 
 To uninstall, remove it in `chrome://extensions`.
 
+### System-wide on Linux (no Developer mode)
+
+Pack it with your own key, then tell Chrome where the `.crx` is:
+
+```sh
+openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out key.pem
+google-chrome-stable --pack-extension="$PWD" --pack-extension-key="$PWD/key.pem"   # writes ../middle-click-new-window.crx
+ID=$(openssl rsa -in key.pem -pubout -outform DER | sha256sum | head -c32 | tr 0-9a-f a-p)
+sudo install -Dm644 ../middle-click-new-window.crx /usr/local/share/middle-click-new-window/middle-click-new-window.crx
+printf '{"external_crx": "/usr/local/share/middle-click-new-window/middle-click-new-window.crx", "external_version": "1.0"}' \
+  | sudo tee /usr/share/google-chrome/extensions/$ID.json
+```
+
+Restart Chrome and enable the extension when it asks. To remove it, delete both files and restart Chrome.
+
 ## How it works
 
 A content script listens for `auxclick` (button 1) in the capture phase. On a link, it cancels the default action and sends the URL to the
