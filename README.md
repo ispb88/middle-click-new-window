@@ -2,10 +2,10 @@
 
 Chrome extension: middle-clicking a link opens it in a **new window** (like Shift+click) instead of a new tab.
 
-- In **Missive** (`mail.missiveapp.com`) and **Todoist** (`app.todoist.com`), a plain left click on a link to another site
-  also opens a new window. On a tiling window manager this keeps the link on your current workspace instead of jumping to
-  wherever your last Chrome window is. If one of those apps opens a link with its own code, the new tab is moved into a
-  window of its own afterwards. Edit `APP_ORIGINS` in `content.js` and `APP_HOSTS` in `background.js` to change the list.
+- In **app windows** (`chrome --app=…`, or any window that isn't a normal browser window), a plain left click on a link
+  to another site also opens a new window. On a tiling window manager this keeps the link on your current workspace
+  instead of jumping to wherever your last Chrome window is. If the app opens a link with its own code, the new tab is
+  moved into a window of its own afterwards.
 - Only a plain middle-click is changed. With Ctrl, Shift, Alt or Meta held, it behaves as normal.
 - Ctrl+click and `target=_blank` links still open tabs.
 - Doesn't work on `chrome://` pages, the Chrome Web Store, the bookmarks bar or the tab strip, because extensions can't run there.
@@ -30,8 +30,8 @@ Restart Chrome and enable the extension when it asks. To remove it, delete both 
 ## How it works
 
 A content script listens for `auxclick` (button 1) in the capture phase. On a link, it cancels the default action and sends the URL to the
-service worker, which opens it with `chrome.windows.create`. In Missive and Todoist it also handles plain clicks on outside links. `webNavigation` and access to those two sites are only
-used for the backup that moves app-opened tabs into their own window.
+service worker, which opens it with `chrome.windows.create`. On load it asks the service worker whether its window is an app window; if so it also handles plain clicks on links to
+other sites. `webNavigation` is only used for the backup that moves app-opened tabs into their own window.
 
 ## License
 

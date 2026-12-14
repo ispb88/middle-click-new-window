@@ -1,13 +1,14 @@
 // Plain middle-click on a link → new window (like Shift+click).
-// In the apps listed below, a plain left click on a link to another site also → new window,
-// so Chrome never puts it in a tab of some other (possibly far-away) window.
-const APP_ORIGINS = ["https://mail.missiveapp.com", "https://app.todoist.com"];
+// In app windows (chrome --app=…, and any other non-normal window), a plain left click on a link
+// to another site also → new window, so Chrome never puts it in a tab of some other (possibly
+// far-away) window.
+let inAppWindow = false;
+chrome.runtime.sendMessage({ q: "isAppWindow" }).then((r) => { inAppWindow = r === true; }).catch(() => {});
 
 function topOrigin() {
   const anc = location.ancestorOrigins;
   return anc && anc.length ? anc[anc.length - 1] : location.origin;
 }
-const inApp = APP_ORIGINS.includes(topOrigin());
 
 function linkFrom(e) {
   const a = e.composedPath().find((n) => n instanceof Element && n.matches("a[href], area[href]"));
@@ -29,10 +30,8 @@ addEventListener("auxclick", (e) => {
   if (a) open(e, a);
 }, true);
 
-if (inApp) {
-  addEventListener("click", (e) => {
-    if (e.button !== 0 || !plain(e)) return;
-    const a = linkFrom(e);
-    if (a && new URL(a.href).origin !== topOrigin()) open(e, a);
-  }, true);
-}
+addEventListener("click", (e) => {
+  if (!inAppWindow || e.button !== 0 || !plain(e)) return;
+  const a = linkFrom(e);
+  if (a && new URL(a.href).origin !== topOrigin()) open(e, a);
+}, true);

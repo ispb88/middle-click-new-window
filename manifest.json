@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Middle Click New Window",
-  "version": "1.1",
-  "description": "Middle-click opens links in a new window instead of a tab; in Missive and Todoist, so does a plain click on an outside link.",
+  "version": "1.2",
+  "description": "Middle-click opens links in a new window instead of a tab; in app windows, so does a plain click on a link to another site.",
   "background": {
     "service_worker": "background.js"
   },
@@ -21,9 +21,5 @@
   ],
   "permissions": [
     "webNavigation"
-  ],
-  "host_permissions": [
-    "https://mail.missiveapp.com/*",
-    "https://app.todoist.com/*"
   ]
 }
